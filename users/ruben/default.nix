@@ -23,4 +23,20 @@
 
     home-manager.users.ruben = lib.mkIf config.users.ruben.fullHome (import ./home);
   };
+
+  security.sudo.extraRules = [
+    {
+      users = [ "camille" ];
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/killall gdm";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
+
+
+
+
 }
