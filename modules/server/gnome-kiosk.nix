@@ -5,6 +5,7 @@
   environment.systemPackages = [
     pkgs.gnomeExtensions.no-overview
     pkgs.jellyfin-desktop
+    pkgs.element-desktop
   ];
   programs.dconf.profiles.user.databases = [
     {
