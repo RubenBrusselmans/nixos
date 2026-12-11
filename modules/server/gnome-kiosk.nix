@@ -25,6 +25,11 @@
 
   programs.firefox.enable = true;
 
+  # nest the whole Steam BPM session in gamescope
+  # mutter problems: unguarded lock_pointer deref wedges gnome-shell
+  programs.gamescope.enable = true;
+  programs.gamescope.capSysNice = true;
+
   # autostart steam in big picture mode
   systemd.user.services.steam-bpm = {
     description = "Steam (Gamepad UI) autostart";
@@ -33,7 +38,7 @@
 
     serviceConfig = {
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 2";
-      ExecStart = "${pkgs.steam}/bin/steam -gamepadui -silent";
+      ExecStart = "/run/wrappers/bin/gamescope -- ${pkgs.steam}/bin/steam -gamepadui -silent";
       Restart = "on-failure";
       RestartSec = "5s";
     };
