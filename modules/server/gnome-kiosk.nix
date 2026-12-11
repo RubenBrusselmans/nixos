@@ -25,10 +25,10 @@
 
   programs.firefox.enable = true;
 
-  # nest the whole Steam BPM session in gamescope
-  # mutter problems: unguarded lock_pointer deref wedges gnome-shell
   programs.gamescope.enable = true;
-  programs.gamescope.capSysNice = true;
+  # capSysNice must stay off: the setcap'd binary leaks cap_sys_nice into the
+  # game, and pressure-vessel aborts with "failed to inherit capabilities"
+  programs.gamescope.capSysNice = false;
 
   # autostart steam in big picture mode
   systemd.user.services.steam-bpm = {
