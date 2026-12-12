@@ -36,7 +36,7 @@
     serviceConfig = {
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 2";
       ExecStart = "${pkgs.gamescope}/bin/gamescope -f -W 1920 -H 1080 -- ${pkgs.steam}/bin/steam -gamepadui";
-      Restart = "on-failure";
+      Restart = "always";
       RestartSec = "5s";
     };
   };
