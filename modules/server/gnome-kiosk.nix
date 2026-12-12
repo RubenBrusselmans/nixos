@@ -26,11 +26,8 @@
   programs.firefox.enable = true;
 
   programs.gamescope.enable = true;
-  # capSysNice must stay off: the setcap'd binary leaks cap_sys_nice into the
-  # game, and pressure-vessel aborts with "failed to inherit capabilities"
-  programs.gamescope.capSysNice = false;
 
-  # autostart steam in big picture mode
+  # autostart steam in big picture mode through gamescope
   systemd.user.services.steam-bpm = {
     description = "Steam (Gamepad UI) autostart";
     wantedBy = [ "graphical-session.target" ];
@@ -38,7 +35,7 @@
 
     serviceConfig = {
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 2";
-      ExecStart = "${pkgs.steam}/bin/steam -gamepadui";
+      ExecStart = "${pkgs.gamescope}/bin/gamescope -- ${pkgs.steam}/bin/steam -gamepadui";
       Restart = "on-failure";
       RestartSec = "5s";
     };
