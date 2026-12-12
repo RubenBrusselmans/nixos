@@ -38,7 +38,7 @@
 
     serviceConfig = {
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 2";
-      ExecStart = "${pkgs.steam}/bin/steam -gamepadui -silent";
+      ExecStart = "${pkgs.steam}/bin/steam -gamepadui";
       Restart = "on-failure";
       RestartSec = "5s";
     };
