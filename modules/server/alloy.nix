@@ -12,13 +12,17 @@
       }
     }
 
-    discovery.relabel "containers" {
-      targets = [
+    local.file_match "containers" {
+      path_targets = [
         {
           __path__ = "/var/log/containers/*.log",
           job      = "containers",
         },
       ]
+    }
+
+    discovery.relabel "containers" {
+      targets = local.file_match.containers.targets
 
       rule {
         source_labels = ["__path__"]
@@ -45,10 +49,6 @@
     loki.source.file "containers" {
       targets    = discovery.relabel.containers.output
       forward_to = [loki.process.containers.receiver]
-
-      file_match {
-        enabled = true
-      }
     }
 
     loki.process "containers" {
