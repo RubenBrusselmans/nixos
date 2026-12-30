@@ -63,11 +63,17 @@
         source_labels = ["__journal__systemd_unit"]
         target_label  = "unit"
       }
+
+      rule {
+        source_labels = ["__journal_priority_keyword"]
+        target_label  = "level"
+      }
     }
 
     loki.source.journal "journal" {
       relabel_rules = loki.relabel.journal.rules
       forward_to    = [loki.write.loki.receiver]
+      max_age       = "24h"
     }
   '';
 
