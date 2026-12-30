@@ -38,9 +38,9 @@ synced across machines via git (pull → rebuild).
 
 ## Gotchas
 - grimoire ≡ spellbook: both = `shared` + `laptop` + `users/ruben` (fullHome on); only the hostname differs. tower = `shared` + `server` + `users/{ruben (lean home), gaming, camille}`; `printing.nix` is laptop-only, deliberately absent there.
-- gnome↔noctalia transition is laptop-only — server stays gnome: both bundles active on laptops; if noctalia wins, `gnome.nix` moves `shared/ → server/`.
+- gnome↔noctalia transition is laptop-only — server stays gnome; both bundles are active on laptops.
 - `laptop/noctalia.nix` imports the noctalia/umbriel NixOS modules straight from the `nixpkgs-unstable` input tree (options don't exist in stable 26.05) and pins `pkgs.unstable` packages — follow that pattern when touching it.
-- `modules/laptop/prometheus.nix`: node exporter intentionally disabled (pending kube-prometheus integration) — do not enable it or drop the 9100 firewall rule unprompted.
+- `modules/laptop/prometheus.nix`: node exporter intentionally disabled — do not enable it or drop the 9100 firewall rule unprompted.
 - `users/ruben/default.nix`: `extraGroups` lists feature groups unconditionally (undefined ones are silently dropped) — keep the plain list, do not add `lib.optionals`/`mkIf` guards.
 - nvim lua is out-of-store-symlinked from this repo into `~/.config/nvim/lua`; `users/ruben/home/nvim/lua/matugen.lua` is generated at runtime by matugen and gitignored (nvim plugins conditionally enable on its existence) — don't create or track it.
 - Machine-specific modules are fine: `server/{zfs,k3s,gnome-kiosk,unmanaged-nics}.nix` hardcode tower facts (pool `data` + hostId, `--data-dir=/data/crypt/k3s` + no autostart until `/data/crypt` is mounted, autologin as `gaming`, opnsense NIC names). `zfs.nix` also pins the default kernel, overriding boot.nix's latest-kernel default (ZFS needs it) — see their comments; a second server would mean generalizing these modules instead.
