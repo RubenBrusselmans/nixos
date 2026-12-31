@@ -8,7 +8,7 @@
     sl
     thunderbird
     eid-mw
-    unstable.beidconnect
+    beidconnect
     web-eid-app
     element-desktop
     grim

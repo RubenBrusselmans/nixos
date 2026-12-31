@@ -14,12 +14,11 @@ synced across machines via git (pull → rebuild).
 - Eval check: `nix flake check` · list hosts: `nix eval .#nixosConfigurations --apply 'x: builtins.attrNames x'`
 - Format: `nix fmt` (nixfmt, declared as flake formatter)
 - Update inputs: `nix flake update [<input>] --flake ~/.config/nixos`
-- Option lookup: https://search.nixos.org/options?channel=26.05 · https://home-manager-options.extranix.com/?release=release-26.05
+- Option lookup: https://search.nixos.org/options?channel=26.11 · https://home-manager-options.extranix.com/?release=release-26.11
 
 ## Architecture
-- Inputs: `nixpkgs` = `nixos-26.05`, `home-manager` = `release-26.05` (follows nixpkgs), `nixpkgs-unstable` = `nixos-unstable` for newer versions of select packages; all inputs reach modules via `specialArgs`.
-- `pkgs.unstable` is exposed to every module via an overlay in `flake.nix`; unstable uses the default config, so `nixpkgs.config` settings (e.g. `allowUnfree`) do not apply to it.
-- `flake.nix` builds one `nixosConfiguration` per `hosts/*/` directory; Home Manager plumbing (`useGlobalPkgs`, `useUserPackages`, `backupFileExtension`, `extraSpecialArgs`) lives inline in `flake.nix` — `modules/` only takes effect via imports.
+- Inputs: `nixpkgs` = `nixos-26.11`, `home-manager` = `release-26.11` (follows nixpkgs); all inputs reach modules via `specialArgs`.
+- `flake.nix` builds one `nixosConfiguration` per `hosts/*/` directory; Home Manager plumbing (`useGlobalPkgs`, `useUserPackages`, `backupFileExtension`, `extraSpecialArgs`) lives inline in `flake.nix` — `modules/` only take effect via imports.
 
 ## Layout & placement
 - `hosts/<name>/` — machine facts only (hostname, stateVersion, hardware). Compose bundles: `modules/shared` + `modules/laptop`|`modules/server` + needed `users/<name>`. Dir name must equal `networking.hostName`.
@@ -39,7 +38,7 @@ synced across machines via git (pull → rebuild).
 ## Gotchas
 - grimoire ≡ spellbook: both = `shared` + `laptop` + `users/ruben` (fullHome on); only the hostname differs. tower = `shared` + `server` + `users/{ruben (lean home), gaming, camille}`; `printing.nix` is laptop-only, deliberately absent there.
 - gnome↔noctalia transition is laptop-only — server stays gnome; both bundles are active on laptops.
-- `laptop/noctalia.nix` imports the noctalia/umbriel NixOS modules straight from the `nixpkgs-unstable` input tree (options don't exist in stable 26.05) and pins `pkgs.unstable` packages — follow that pattern when touching it.
+- `modules/laptop/noctalia.nix` uses the stable `programs.umbriel`/`programs.noctalia` NixOS modules (in nixpkgs since 26.11 — no explicit import needed).
 - `modules/laptop/prometheus.nix`: node exporter intentionally disabled — do not enable it or drop the 9100 firewall rule unprompted.
 - `users/ruben/default.nix`: `extraGroups` lists feature groups unconditionally (undefined ones are silently dropped) — keep the plain list, do not add `lib.optionals`/`mkIf` guards.
 - nvim lua is out-of-store-symlinked from this repo into `~/.config/nvim/lua`; `users/ruben/home/nvim/lua/matugen.lua` is generated at runtime by matugen and gitignored (nvim plugins conditionally enable on its existence) — don't create or track it.

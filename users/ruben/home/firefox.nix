@@ -4,7 +4,7 @@
     enable = true;
     nativeMessagingHosts = [
       pkgs.web-eid-app
-      pkgs.unstable.beidconnect
+      pkgs.beidconnect
     ];
     package = pkgs.firefox.override {
       pkcs11Modules = [ pkgs.eid-mw ];

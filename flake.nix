@@ -2,10 +2,9 @@
   description = "NixOS with Flakes and Home Manager";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -26,14 +25,6 @@
           specialArgs = { inherit inputs; };
           modules = [
             { nixpkgs.hostPlatform = "x86_64-linux"; }
-            # expose unstable to every module as pkgs.unstable
-            {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  unstable = inputs.nixpkgs-unstable.legacyPackages.${final.stdenv.hostPlatform.system};
-                })
-              ];
-            }
             ./hosts/${host}/configuration.nix
             home-manager.nixosModules.home-manager
             {
